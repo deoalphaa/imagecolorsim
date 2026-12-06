@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, sans-serif; background: #262626; color: #e6e6e6; }
+header { padding: 12px 20px; background: #1b1b1b; border-bottom: 1px solid #333; }
+h1 { margin: 0 0 8px; font-size: 20px; }
+h2 { margin: 10px 0 6px; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: #aaa; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button, .file { background: #3a3a3a; color: #eee; border: 1px solid #555; border-radius: 4px; padding: 5px 12px; cursor: pointer; font: inherit; }
+button:hover, .file:hover { background: #4a4a4a; }
+button.active { background: #2d5f8f; border-color: #4a8acb; }
+.reset { margin-left: auto; background: #6b2d2d; border-color: #8f4a4a; }
+.file input { display: none; }
+main { padding: 16px 20px; }
+.panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+figure { margin: 0; background: #1e1e1e; border: 1px solid #333; border-radius: 6px; padding: 8px; }
+figcaption { margin-bottom: 6px; font-weight: 600; }
+figcaption small { color: #999; font-weight: 400; }
+select { background: #333; color: #eee; border: 1px solid #555; font: inherit; max-width: 100%; }
+canvas { display: block; width: 100%; image-rendering: pixelated; cursor: crosshair; background: #000; }
+#cCurve { cursor: default; image-rendering: auto; }
+.hint { color: #999; margin: 6px 0 14px; }
+.lower { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.card { background: #1e1e1e; border: 1px solid #333; border-radius: 6px; padding: 4px 14px 12px; }
+label { display: block; margin: 6px 0; }
+label output { float: right; color: #9cf; font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; }
+.chk input { vertical-align: middle; }
+.muted { color: #888; }
+.explain { color: #bbb; font-size: 13px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 2px 6px; border-bottom: 1px solid #333; }
+.sw { display: inline-block; width: 28px; height: 16px; border: 1px solid #666; vertical-align: middle; }
+.warn { color: #ffb347; }
+.ok { color: #7fd17f; }
+@media (max-width: 1000px) { .panels, .lower { grid-template-columns: 1fr; } }
