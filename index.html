@@ -4,12 +4,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Image Color Simulation</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+<header>
+    <h1>Color Space Explorer &amp; Adjuster</h1>
+    <div class="bar">
+        <span>Samples:</span>
+        <button data-sample="still">Still life</button>
+        <button data-sample="sky">Sky &amp; clouds</button>
+        <button data-sample="wheel">Hue wheel + gray ramp</button>
+        <label class="file">Open image… <input type="file" id="file" accept="image/*"></label>
+        <button id="reset" class="reset">Reset</button>
+    </div>
+</header>
 
-    <script src="script.js"></script>
+<main>
+    <section class="panels">
+        <figure><figcaption>Original <small>(+ sensor noise)</small></figcaption><canvas id="cOrig"></canvas></figure>
+        <figure><figcaption>Intermediate map:
+            <select id="mapMode">
+                <option value="var">Hue instability (5×5 circular variance)</option>
+                <option value="hue">Hue only (S = V = 1)</option>
+                <option value="sat">Saturation</option>
+                <option value="mask">HSV color mask</option>
+            </select></figcaption><canvas id="cMap"></canvas></figure>
+        <figure><figcaption>Final result <small>(HSV adjusted)</small></figcaption><canvas id="cRes"></canvas></figure>
+    </section>
+    <p class="hint">Click any image to inspect the pixel under the cursor.</p>
+
+    <section class="lower">
+        <div class="card">
+            <h2>HSV adjustment</h2>
+            <label>Hue shift <output id="oH"></output><input type="range" id="hShift" min="-180" max="180" value="0"></label>
+            <label>Saturation × <output id="oS"></output><input type="range" id="sScale" min="0" max="300" value="100"></label>
+            <label>Value × <output id="oV"></output><input type="range" id="vScale" min="0" max="200" value="100"></label>
+            <label>Sensor noise σ <output id="oN"></output><input type="range" id="noise" min="0" max="20" value="4"></label>
+            <h2>HSV color mask</h2>
+            <label>Hue center <output id="oMh"></output><input type="range" id="mHue" min="0" max="359" value="0"></label>
+            <label>Hue tolerance ± <output id="oMt"></output><input type="range" id="mTol" min="1" max="180" value="25"></label>
+            <label>Min saturation <output id="oMs"></output><input type="range" id="mSat" min="0" max="100" value="0"></label>
+            <label class="chk"><input type="checkbox" id="onlyMask"> Apply adjustment only inside mask</label>
+        </div>
+
+        <div class="card">
+            <h2>Pixel inspector</h2>
+            <div id="inspect"><p class="muted">Click a pixel.</p></div>
+        </div>
+
+        <div class="card">
+            <h2>Hue variance vs saturation</h2>
+            <canvas id="cCurve" width="360" height="200"></canvas>
+            <p class="explain">
+                Hue = 60° × (G−B)/C, where chroma <b>C = max − min</b>. Near gray or white, C → 0, so a 1-level
+                change in one channel moves hue by up to <b>60°/C</b>. Hue becomes random confetti there, even though the pixel's
+                color barely changes. Try it: set mask <i>Min saturation</i> to 0 and gray pixels leak into the mask.
+                Push <i>Saturation ×</i> to 300% and white areas turn into rainbow noise. A min-saturation threshold
+                (≈15–20%) is the usual fix.
+            </p>
+        </div>
+    </section>
+</main>
+<script src="script.js"></script>
 </body>
 </html>
